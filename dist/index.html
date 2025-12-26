@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بث مباشر: مصر ضد جنوب أفريقيا</title>
+    <!-- Monetag Popunder Placeholder -->
+    <script>
+        // Place your Monetag popunder script here
+        console.log("Monetag Popunder Script Placeholder");
+    </script>
+  <script type="module" crossorigin src="/assets/index-B6t587WX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Ch3HfBPj.css">
+</head>
+<body class="bg-black text-white font-sans">
+    <div id="app" class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl md:text-5xl font-bold text-red-600 mb-2">🔴 بث مباشر اليوم</h1>
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                </span>
+                <span class="font-bold text-red-500">مباشر الآن</span>
+            </div>
+            <p class="text-xl text-gray-400">مصر 🆚 جنوب أفريقيا</p>
+            
+            <!-- Countdown Timer Placeholder (Optional) -->
+            <div id="countdown" class="text-yellow-400 font-mono text-lg mt-2 hidden"></div>
+        </div>
+
+        <!-- Ad Spot 1 (Top Banner) -->
+        <div class="flex justify-center mb-4 bg-gray-900 h-24 items-center border border-dashed border-gray-700 rounded-lg">
+            <span class="text-gray-600 font-bold">إعلان (Banner Ad)</span>
+        </div>
+
+        <!-- Video Player Container -->
+        <div class="max-w-4xl mx-auto video-container rounded-lg overflow-hidden bg-gray-900 shadow-2xl border-2 border-gray-800">
+            <video id="live-player" class="video-js vjs-default-skin vjs-16-9 vjs-big-play-centered" controls preload="auto" poster="/poster.png">
+                <p class="vjs-no-js">لمشاهدة هذا الفيديو، يرجى تفعيل جافا سكريبت وتحديث المتصفح.</p>
+            </video>
+        </div>
+
+        <!-- Server Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mt-6" id="server-buttons">
+            <button data-url="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" class="server-btn active bg-gray-800 hover:bg-red-700 px-6 py-3 rounded-full font-bold transition duration-300 border border-transparent">سيرفر 1 (رئيسي)</button>
+            <button data-url="https://playertest.longtailvideo.com/adaptive/wowzaid3/playlist.m3u8" class="server-btn bg-gray-800 hover:bg-red-700 px-6 py-3 rounded-full font-bold transition duration-300 border border-transparent">سيرفر 2 (جودة عالية)</button>
+            <button data-url="https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8" class="server-btn bg-gray-800 hover:bg-red-700 px-6 py-3 rounded-full font-bold transition duration-300 border border-transparent">سيرفر 3 (للانترنت الضعيف)</button>
+        </div>
+
+        <!-- Fallback Link (Ad Spot 2 neighbor) -->
+        <div class="text-center mt-8 space-y-4">
+             <!-- Ad Spot 2 (Below Player) -->
+            <div class="max-w-md mx-auto h-20 bg-gray-900 flex items-center justify-center border border-dashed border-gray-700 rounded mb-4">
+                <span class="text-gray-600 font-bold text-sm">إعلان (Below Player)</span>
+            </div>
+
+            <a href="#" target="_blank" class="inline-block bg-yellow-500 text-black font-extrabold px-8 py-4 rounded-lg text-xl hover:bg-yellow-400 animate-bounce shadow-lg transform hover:scale-105 transition">
+                🚀 اضغط هنا إذا توقف البث (سيرفر احتياطي 4K)
+            </a>
+        </div>
+
+        <!-- Social Share -->
+        <div class="flex justify-center gap-4 mt-8">
+            <a href="whatsapp://send?text=شاهد بث مباشر مباراة مصر وجنوب افريقيا الان!" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition">
+                <span>شارك على واتساب</span>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_URL_HERE" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition">
+                <span>شارك على فيسبوك</span>
+            </a>
+        </div>
+        
+        <footer class="text-center text-gray-600 mt-12 text-sm">
+            &copy; 2025 بث مباشر. جميع الحقوق محفوظة.
+        </footer>
+    </div>
+</body>
+</html>

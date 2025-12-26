@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بث مباشر: مصر ضد جنوب أفريقيا</title>
+
+    <!-- Dependencies (CDNs) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    },
+                    colors: {
+                        egypt: {
+                            red: '#ce1126',
+                            white: '#ffffff',
+                            black: '#000000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* Video.js Overrides */
+        .video-js .vjs-big-play-button {
+            background-color: rgba(220, 38, 38, 0.8) !important;
+            /* Red-600 with opacity */
+            border-color: #fff !important;
+            border-radius: 50% !important;
+            width: 2em !important;
+            height: 2em !important;
+            line-height: 2em !important;
+            margin-left: -1em !important;
+            margin-top: -1em !important;
+        }
+
+        .video-js .vjs-control-bar {
+            background-color: rgba(0, 0, 0, 0.7) !important;
+        }
+
+        .video-js .vjs-play-progress {
+            background-color: #dc2626 !important;
+            /* Red-600 */
+        }
+
+        .vjs-matrix.video-js {
+            color: #ff0000;
+        }
+
+        /* Container Styles */
+        .video-container {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+
+    <!-- Monetag Popunder Placeholder -->
+    <script>
+        // Place your Monetag popunder script here
+        console.log("Monetag Popunder Script Placeholder");
+    </script>
+</head>
+
+<body class="bg-black text-white font-sans">
+    <div id="app" class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl md:text-5xl font-bold text-red-600 mb-2">🔴 بث مباشر اليوم</h1>
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="relative flex h-3 w-3">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                </span>
+                <span class="font-bold text-red-500">مباشر الآن</span>
+            </div>
+            <p class="text-xl text-gray-400">مصر 🆚 جنوب أفريقيا</p>
+
+            <!-- Countdown Timer -->
+            <div id="countdown" class="text-yellow-400 font-mono text-lg mt-2 hidden"></div>
+        </div>
+
+        <!-- Ad Spot 1 (Top Banner) -->
+        <div
+            class="flex justify-center mb-4 bg-gray-900 h-24 items-center border border-dashed border-gray-700 rounded-lg">
+            <span class="text-gray-600 font-bold">إعلان (Banner Ad)</span>
+        </div>
+
+        <!-- Video Player Container -->
+        <div
+            class="max-w-4xl mx-auto video-container rounded-lg overflow-hidden bg-gray-900 border-2 border-gray-800 relative">
+            <video id="live-player" class="video-js vjs-default-skin vjs-16-9 vjs-big-play-centered" controls
+                preload="auto" poster="public/poster.png">
+                <p class="vjs-no-js">لمشاهدة هذا الفيديو، يرجى تفعيل جافا سكريبت وتحديث المتصفح.</p>
+            </video>
+        </div>
+
+        <!-- Server Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mt-6" id="server-buttons">
+            <button data-url="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+                class="server-btn active bg-red-700 border-2 border-white px-6 py-3 rounded-full font-bold transition duration-300">سيرفر
+                1 (رئيسي)</button>
+            <button data-url="https://playertest.longtailvideo.com/adaptive/wowzaid3/playlist.m3u8"
+                class="server-btn bg-gray-800 border border-transparent hover:bg-red-700 px-6 py-3 rounded-full font-bold transition duration-300">سيرفر
+                2 (جودة عالية)</button>
+            <button data-url="https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"
+                class="server-btn bg-gray-800 border border-transparent hover:bg-red-700 px-6 py-3 rounded-full font-bold transition duration-300">سيرفر
+                3 (للانترنت الضعيف)</button>
+        </div>
+
+        <!-- Fallback Link & Ad Spot 2 -->
+        <div class="text-center mt-8 space-y-4">
+            <!-- Ad Spot 2 (Below Player) -->
+            <div
+                class="max-w-md mx-auto h-20 bg-gray-900 flex items-center justify-center border border-dashed border-gray-700 rounded mb-4">
+                <span class="text-gray-600 font-bold text-sm">إعلان (Below Player)</span>
+            </div>
+
+            <a href="#" target="_blank"
+                class="inline-block bg-yellow-500 text-black font-extrabold px-8 py-4 rounded-lg text-xl hover:bg-yellow-400 animate-bounce shadow-lg transform hover:scale-105 transition">
+                🚀 اضغط هنا إذا توقف البث (سيرفر احتياطي 4K)
+            </a>
+        </div>
+
+        <!-- Social Share -->
+        <div class="flex justify-center gap-4 mt-8">
+            <a href="whatsapp://send?text=شاهد بث مباشر مباراة مصر وجنوب افريقيا الان!"
+                class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition">
+                <span>شارك على واتساب</span>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_URL_HERE" target="_blank"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition">
+                <span>شارك على فيسبوك</span>
+            </a>
+        </div>
+
+        <footer class="text-center text-gray-600 mt-12 text-sm">
+            &copy; 2025 بث مباشر. جميع الحقوق محفوظة.
+        </footer>
+    </div>
+
+    <!-- Video.js Library -->
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+    <!-- App Logic -->
+    <script>
+        // Initialize Player
+        const player = videojs('live-player', {
+            fluid: true,
+            controls: true,
+            autoplay: false,
+            preload: 'auto'
+        });
+
+        // Server Switching Logic
+        const buttons = document.querySelectorAll('.server-btn');
+
+        const changeServer = (url, btn) => {
+            // Update Source
+            player.src({
+                src: url,
+                type: 'application/x-mpegURL'
+            });
+            player.play().catch(e => console.log('Autoplay blocked', e));
+
+            // Update UI
+            buttons.forEach(b => {
+                b.classList.remove('active', 'bg-red-700', 'border-white', 'border-2');
+                b.classList.add('bg-gray-800', 'border-transparent');
+            });
+
+            // Set active state
+            btn.classList.remove('bg-gray-800', 'border-transparent');
+            btn.classList.add('active', 'bg-red-700', 'border-white', 'border-2');
+        };
+
+        // Add Event Listeners
+        buttons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const url = btn.dataset.url;
+                changeServer(url, btn);
+            });
+        });
+
+        // Initialize with default server (without autoplaying)
+        const firstBtn = buttons[0];
+        if (firstBtn) {
+            player.src({
+                src: firstBtn.dataset.url,
+                type: 'application/x-mpegURL'
+            });
+        }
+
+        // Countdown Logic
+        const matchDate = new Date();
+        matchDate.setHours(matchDate.getHours() + 2); // Mock 2 hours from now
+
+        const countdownEl = document.getElementById('countdown');
+        if (countdownEl) {
+            const updateCountdown = () => {
+                const now = new Date();
+                const diff = matchDate - now;
+
+                if (diff <= 0) {
+                    countdownEl.innerHTML = "المباراة بدأت!";
+                    return;
+                }
+
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                countdownEl.innerHTML = `يبدأ خلال: ${hours}س ${minutes}د ${seconds}ث`;
+                countdownEl.classList.remove('hidden');
+            };
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+    </script>
+</body>
+
+</html>
